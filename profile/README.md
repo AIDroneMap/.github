@@ -11,7 +11,7 @@ Open source drone mapping. AIDroneMap turns drone photos into orthophotos, eleva
 
 AIDM UI runs on a Mac with Apple silicon, on Windows 11 and on Linux. The download page says what the computer needs. The setup screens check the computer, install the engine and offer a sample job. Then you bring in your photos, choose the settings, and view or download the results.
 
-The current version is 0.3.1, an early release for testing. Its [release page](https://github.com/AIDroneMap/aidm-ui/releases/tag/v0.3.1) has the files and their checksums. In the sample runs on Windows Server, the map did not show the surface model, which is a download there ([aidm#347](https://github.com/AIDroneMap/aidm/issues/347)).
+The current version is 0.3.1, an early release for testing. Its [release page](https://github.com/AIDroneMap/aidm-ui/releases/tag/v0.3.1) has the files and their checksums. A new installation gets task API 2.9.1 with engine 0.5.0. In the sample runs on Windows Server, the map did not show the surface model, which is a download there ([aidm#347](https://github.com/AIDroneMap/aidm/issues/347)).
 
 ## Use it from a terminal
 
@@ -23,13 +23,13 @@ Download a real survey, 73 images of a vineyard:
 hf download AIDroneMap/aidm-vineyard-small --repo-type dataset --include "images/*" --local-dir datasets/vineyard
 ```
 
-Process it:
+Process it with the latest engine, 0.5.1:
 
 ```
-docker run -ti --rm -v $(pwd)/datasets:/datasets ghcr.io/aidronemap/aidm:0.5.0 --project-path /datasets vineyard
+docker run -ti --rm -v $(pwd)/datasets:/datasets ghcr.io/aidronemap/aidm:0.5.1 --project-path /datasets vineyard
 ```
 
-Or run the task API, which has the engine inside, and open http://localhost:3000 in a browser:
+Or run task API 2.9.1, which has engine 0.5.0 inside, and open http://localhost:3000 in a browser:
 
 ```
 docker run -p 3000:3000 ghcr.io/aidronemap/aidm-api:2.9.1
@@ -47,7 +47,7 @@ AIDroneMap starts from a different idea: compute you rent by the second, or alre
 
 | Repository | What it is | Status |
 | --- | --- | --- |
-| [aidm](https://github.com/AIDroneMap/aidm) | The photogrammetry engine, forked from [ODX](https://github.com/WebODM/ODX) | [0.5.0](https://github.com/AIDroneMap/aidm/releases/tag/v0.5.0) released |
+| [aidm](https://github.com/AIDroneMap/aidm) | The photogrammetry engine, forked from [ODX](https://github.com/WebODM/ODX) | [0.5.1](https://github.com/AIDroneMap/aidm/releases/tag/v0.5.1) released |
 | [aidm-api](https://github.com/AIDroneMap/aidm-api) | The task API, forked from [NodeODX](https://github.com/WebODM/NodeODX) and compatible with it | [2.9.1](https://github.com/AIDroneMap/aidm-api/releases/tag/v2.9.1) released |
 | [aidm-ui](https://github.com/AIDroneMap/aidm-ui) | The app for a single operator, written from scratch: installs the engine, runs jobs, shows and exports the results | [0.3.1](https://github.com/AIDroneMap/aidm-ui/releases/tag/v0.3.1) released, for testing |
 | Cloud layer | A scheduler with connectors to run jobs on Modal, other GPU clouds billed by the second, your own machines or a cluster | Planned |
